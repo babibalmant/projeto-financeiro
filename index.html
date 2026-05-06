@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>FinControl</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI';}
+
+body{background:linear-gradient(135deg,#1e1b4b,#0f172a);color:white;}
+
+.tela{display:none;height:100vh;}
+.ativa{display:flex;}
+
+.login-container{width:100%;height:100vh;display:flex;justify-content:center;align-items:center;}
+
+.login-content{display:flex;align-items:center;justify-content:center;gap:50px;max-width:900px;width:100%;}
+
+.login-img img{width:280px;}
+
+.box{
+width:350px;padding:40px 30px;border-radius:20px;
+display:flex;flex-direction:column;align-items:center;
+background:rgba(30,27,75,0.95);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.box h2{color:#a78bfa;margin-bottom:20px;}
+
+input,select{
+width:100%;padding:12px;margin:8px 0;border:none;
+border-radius:10px;background:#1e293b;color:white;
+}
+
+button{
+width:100%;padding:12px;border:none;border-radius:10px;
+background:linear-gradient(135deg,#7c3aed,#a78bfa);
+color:white;font-weight:bold;cursor:pointer;margin-top:10px;
+}
+
+.container{display:flex;width:100%;}
+
+.sidebar{width:220px;height:100vh;background:#0f172a;padding:20px;}
+
+.sidebar h2{color:#a78bfa;}
+
+.sidebar button{
+background:none;border:none;color:#cbd5f5;padding:10px;
+width:100%;text-align:left;margin-top:10px;border-radius:8px;cursor:pointer;
+}
+
+.sidebar button:hover{background:#1e293b;}
+
+.main{flex:1;padding:25px;}
+
+.cards{display:flex;gap:15px;margin-bottom:20px;}
+
+.card{
+flex:1;padding:20px;border-radius:16px;
+background:linear-gradient(135deg,#7c3aed,#4c1d95);
+}
+
+.item{
+background:#1e293b;padding:10px;margin-top:8px;
+border-radius:10px;display:flex;justify-content:space-between;align-items:center;
+}
+
+.positivo{color:#4ade80;}
+.negativo{color:#f87171;}
+
+.lixeira{background:none;border:none;color:#f87171;font-size:18px;cursor:pointer;}
+
+/* 🔥 NOVO CONTROLE DE MÊS */
+.controle-mes{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:20px;
+background:#1e293b;
+border-radius:10px;
+width:100%;
+padding:10px 15px;
+}
+
+/* Setas simples */
+.controle-mes button{
+width:auto;
+background:none;
+border:none;
+color:white;
+font-size:20px;
+cursor:pointer;
+}
+
+/* Mês centralizado */
+.controle-mes h2{
+flex:1;
+text-align:center;
+font-size:16px;
+font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login" class="tela ativa">
+<div class="login-container">
+<div class="login-content">
+
+<div class="login-img">
+<img src="./finance.svg">
+</div>
+
+<div class="box">
+<h2>FinControl</h2>
+<input id="loginEmail" placeholder="Email">
+<input id="loginSenha" type="password" placeholder="Senha">
+<button onclick="login()">Entrar</button>
+<p class="link" onclick="recuperarSenha()">Esqueceu sua senha?</p>
+<p class="link" onclick="trocar('cadastro')">Criar conta</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<div id="cadastro" class="tela">
+<div class="box" style="margin:auto;">
+<h2>Criar Conta</h2>
+<input id="cadEmail" placeholder="Email">
+<input id="cadSenha" type="password" placeholder="Senha">
+<button onclick="cadastrar()">Cadastrar</button>
+</div>
+</div>
+
+<div id="sistema" class="tela">
+<div class="container">
+
+<div class="sidebar">
+<h2>FinControl</h2>
+<button onclick="mostrar('dashboard')">Dashboard</button>
+<button onclick="mostrar('cartao')">Cartão</button>
+<button onclick="logout()">Sair</button>
+</div>
+
+<div class="main">
+
+<div id="dashboard">
+
+<div class="controle-mes">
+<button onclick="mudarMes(-1)">&lt;</button>
+<h2 id="mesAtual"></h2>
+<button onclick="mudarMes(1)">&gt;</button>
+</div>
+
+<div class="cards">
+<div class="card">Saldo: R$ <span id="saldo">0</span></div>
+<div class="card">Receitas: R$ <span id="receitas">0</span></div>
+<div class="card">Despesas: R$ <span id="despesas">0</span></div>
+</div>
+
+<h3>Nova Transação</h3>
+<input id="desc" placeholder="Descrição">
+<input id="valor" type="number" placeholder="Valor">
+<input id="data" type="date">
+
+<select id="tipo">
+<option value="receita">Receita</option>
+<option value="despesa">Despesa</option>
+</select>
+
+<select id="categoria">
+<option>Alimentação</option>
+<option>Transporte</option>
+<option>Lazer</option>
+<option>Outros</option>
+</select>
+
+<button onclick="add()">Adicionar</button>
+
+<h3>Transações</h3>
+<div id="lista"></div>
+</div>
+
+<div id="cartao" style="display:none;">
+<h3>Cartão de Crédito</h3>
+<input id="descC" placeholder="Compra">
+<input id="valorC" type="number" placeholder="Valor">
+<input id="parcelas" type="number" placeholder="Parcelas">
+<input id="dataC" type="date">
+<button onclick="addCartao()">Adicionar</button>
+
+<h3>Compras</h3>
+<div id="listaCartao"></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+let mesAtual = new Date();
+
+function trocar(t){
+document.querySelectorAll('.tela').forEach(x=>x.classList.remove('ativa'));
+document.getElementById(t).classList.add('ativa');
+}
+
+function mostrar(sec){
+document.getElementById('dashboard').style.display="none";
+document.getElementById('cartao').style.display="none";
+document.getElementById(sec).style.display="block";
+}
+
+function cadastrar(){
+let e=cadEmail.value,s=cadSenha.value;
+if(!e||!s){alert("Preencha tudo");return;}
+localStorage.setItem("user_"+e,s);
+alert("Conta criada!");
+trocar("login");
+}
+
+function login(){
+let e=loginEmail.value,s=loginSenha.value;
+if(localStorage.getItem("user_"+e)==s){
+localStorage.setItem("logado",e);
+trocar("sistema");
+carregar();
+}else alert("Erro");
+}
+
+function logout(){
+localStorage.removeItem("logado");
+trocar("login");
+}
+
+function add(){
+if(!desc.value||!valor.value||!data.value){
+alert("Preencha");
+return;
+}
+
+let u=localStorage.getItem("logado");
+let dados=JSON.parse(localStorage.getItem("dados_"+u))||[];
+
+dados.push({
+desc:desc.value,
+valor:parseFloat(valor.value),
+tipo:tipo.value,
+categoria:categoria.value,
+data:data.value
+});
+
+localStorage.setItem("dados_"+u,JSON.stringify(dados));
+
+desc.value="";
+valor.value="";
+data.value="";
+
+carregar();
+}
+
+function mudarMes(dir){
+mesAtual.setMonth(mesAtual.getMonth()+dir);
+carregar();
+}
+
+function carregar(){
+let u=localStorage.getItem("logado");
+
+let dados=JSON.parse(localStorage.getItem("dados_"+u))||[];
+let cartao=JSON.parse(localStorage.getItem("cartao_"+u))||[];
+
+let lista=document.getElementById("lista");
+lista.innerHTML="";
+
+let r=0,d=0;
+
+let mes = mesAtual.getMonth();
+let ano = mesAtual.getFullYear();
+
+/* 🔥 MÊS COM PRIMEIRA LETRA MAIÚSCULA */
+let textoMes = mesAtual.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+textoMes = textoMes.charAt(0).toUpperCase() + textoMes.slice(1);
+
+document.getElementById("mesAtual").innerText = textoMes;
+
+dados.forEach((x,i)=>{
+let dataItem = new Date(x.data);
+
+if(dataItem.getMonth() !== mes || dataItem.getFullYear() !== ano){
+return;
+}
+
+if(x.tipo=="receita") r+=x.valor;
+else d+=x.valor;
+
+lista.innerHTML+=`
+<div class="item">
+<div>
+<strong>${x.desc}</strong><br>
+<small>${x.categoria} - ${new Date(x.data).toLocaleDateString('pt-BR')}</small>
+</div>
+<div>
+<span class="${x.tipo=='receita'?'positivo':'negativo'}">
+R$ ${x.valor.toFixed(2)}
+</span>
+<button class="lixeira" onclick="remover(${i})">🗑️</button>
+</div>
+</div>`;
+});
+
+cartao.forEach(c=>{
+let dataItem = new Date(c.data);
+if(dataItem.getMonth() !== mes || dataItem.getFullYear() !== ano){
+return;
+}
+d+=parseFloat(c.valor);
+});
+
+let saldoFinal=r-d;
+
+saldo.innerText=saldoFinal.toFixed(2);
+receitas.innerText=r.toFixed(2);
+despesas.innerText=d.toFixed(2);
+
+saldo.style.color=saldoFinal>=0?"#4ade80":"#f87171";
+
+carregarCartao();
+}
+
+function addCartao(){
+if(!descC.value||!valorC.value||!parcelas.value||!dataC.value){
+alert("Preencha tudo");
+return;
+}
+
+let u=localStorage.getItem("logado");
+let dados=JSON.parse(localStorage.getItem("cartao_"+u))||[];
+
+let total=parseFloat(valorC.value);
+let parcelasNum=parseInt(parcelas.value);
+let mensal=total/parcelasNum;
+
+let dataBase = new Date(dataC.value);
+
+for(let i=0;i<parcelasNum;i++){
+let novaData = new Date(dataBase);
+novaData.setMonth(novaData.getMonth()+i);
+
+dados.push({
+desc: descC.value + " ("+(i+1)+"/"+parcelasNum+")",
+valor: mensal,
+data: novaData.toISOString().split("T")[0]
+});
+}
+
+localStorage.setItem("cartao_"+u,JSON.stringify(dados));
+
+descC.value="";
+valorC.value="";
+parcelas.value="";
+dataC.value="";
+
+carregar();
+}
+
+function carregarCartao(){
+let u=localStorage.getItem("logado");
+let dados=JSON.parse(localStorage.getItem("cartao_"+u))||[];
+
+let lista=document.getElementById("listaCartao");
+lista.innerHTML="";
+
+let mes = mesAtual.getMonth();
+let ano = mesAtual.getFullYear();
+
+dados.forEach((x,i)=>{
+
+let dataItem = new Date(x.data);
+
+if(dataItem.getMonth() !== mes || dataItem.getFullYear() !== ano){
+return;
+}
+
+lista.innerHTML+=`
+<div class="item">
+<div>
+<strong>${x.desc}</strong><br>
+<small>${new Date(x.data).toLocaleDateString('pt-BR')}</small>
+</div>
+<div>
+<span class="negativo">R$ ${x.valor.toFixed(2)}</span>
+<button class="lixeira" onclick="removerCartao(${i})">🗑️</button>
+</div>
+</div>`;
+});
+}
+
+function removerCartao(i){
+let u=localStorage.getItem("logado");
+let dados=JSON.parse(localStorage.getItem("cartao_"+u))||[];
+dados.splice(i,1);
+localStorage.setItem("cartao_"+u,JSON.stringify(dados));
+carregar();
+}
+
+window.onload=()=>{
+let logado=localStorage.getItem("logado");
+
+if(logado){
+trocar("sistema");
+carregar();
+}
+
+data.value = new Date().toISOString().split("T")[0];
+dataC.value = new Date().toISOString().split("T")[0];
+}
+
+/* resto igual */
+</script>
+
+</body>
+</html>
