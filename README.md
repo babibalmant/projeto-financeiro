@@ -7,7 +7,7 @@
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/⚡_TESTAR_A_SIMULAÇÃO_AGORA-8B5CF6?style=for-the-badge&logoColor=white)](https://lnkd.in/dNuEYsvG)
+[![Live Demo](https://img.shields.io/badge/⚡_TESTAR_A_SIMULAÇÃO_AGORA-8B5CF6?style=for-the-badge&logoColor=white)](https://babibalmant.github.io/projeto-financeiro/)
 
 <br/><br/>
 
@@ -36,7 +36,7 @@
 
 A aplicação está rodando 100% online! Para testar todos os recursos:
 
-1. 🔗 [Acesse o FinControl Clicando Aqui](https://lnkd.in/dNuEYsvG)
+1. 🔗 [Acesse o FinControl Clicando Aqui](https://babibalmant.github.io/projeto-financeiro/)
 2. 📝 **Crie uma conta fictícia** na tela inicial (qualquer e-mail e senha funcionam).
 3. 🔑 Faça o **Login** e explore todas as telas e simulações do sistema!
 
